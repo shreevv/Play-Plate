@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<div style="text-align: center; padding: 80px 20px; background: url('/images/hero-bg.jpg') center/cover; position: relative;">
+    <div style="background: rgba(0,0,0,0.7); padding: 40px; display: inline-block; border-radius: 10px;">
+        <h1 style="font-size: 3em; margin-bottom: 10px;">Eat. Play. Repeat.</h1>
+        <p style="font-size: 1.2em; margin-bottom: 20px;">The ultimate gaming and dining experience.</p>
+        <a href="/book" class="btn">Book a Table Now</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2 style="border-left: 5px solid #3b82f6; padding-left: 15px;">Featured Games</h2>
+    <div class="grid">
+        <% games.forEach(game => { %>
+            <div class="card">
+                <img src="<%= game.img %>" alt="<%= game.name %>">
+                <h3><%= game.name %></h3>
+                <p><%= game.desc %></p>
+            </div>
+        <% }) %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

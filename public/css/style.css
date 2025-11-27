@@ -1,0 +1,87 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --primary: #3b82f6;
+    --accent: #f43f5e;
+    --text: #f1f5f9;
+    --nav-bg: rgba(15, 23, 42, 0.9);
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text);
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: var(--nav-bg);
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #334155;
+    z-index: 100;
+}
+.logo { font-size: 24px; font-weight: bold; color: var(--primary); }
+.nav-links { list-style: none; display: flex; gap: 20px; }
+.nav-links a:hover { color: var(--primary); }
+
+/* COMPONENTS */
+.container { max-width: 1000px; margin: 40px auto; padding: 20px; }
+.btn {
+    padding: 10px 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn:hover { opacity: 0.9; transform: scale(1.05); }
+.btn-danger { background: var(--accent); }
+
+/* CARDS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+.card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+
+/* FORMS */
+.form-box {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 50px auto;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: white;
+    border-radius: 5px;
+}
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th,td { padding: 12px; border-bottom: 1px solid #334155; text-align: left; }
+th { color: var(--primary); }

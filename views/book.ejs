@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+<div class="container">
+    <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+        
+        <div style="flex: 1; min-width: 300px;">
+            <h2>Reserve Your Spot</h2>
+            <p style="opacity: 0.7; margin-bottom: 20px;">Book a game table or a dining spot instantly.</p>
+            
+            <form action="/book" method="POST" class="form-box" style="margin: 0; width: 100%; max-width: none;">
+                
+                <label>Select Activity</label>
+                <select name="game" required>
+                    <option value="" disabled selected>-- Choose a Game --</option>
+                    <% games.forEach(g => { %>
+                        <option value="<%= g.name %>"><%= g.name %> (<%= g.price %>)</option>
+                    <% }) %>
+                    <option value="Dining Table">Dining Table (₹50/seat)</option>
+                </select>
+
+                <label>Date & Time</label>
+                <input type="datetime-local" name="date" required>
+
+                <label>Number of People</label>
+                <input type="number" name="people" min="1" max="20" value="2" required>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Confirm Booking</button>
+            </form>
+        </div>
+
+        <div style="flex: 1; min-width: 300px; background: #1e293b; padding: 25px; border-radius: 10px; height: fit-content;">
+            <h3 style="border-bottom: 1px solid #334155; padding-bottom: 10px; margin-bottom: 15px;">
+                🔴 Live Activity
+            </h3>
+            
+            <ul style="list-style: none; padding: 0;">
+                <% if (recentBookings.length === 0) { %>
+                    <li style="opacity: 0.6;">No recent bookings. Be the first!</li>
+                <% } else { %>
+                    <% recentBookings.forEach(b => { %>
+                        <li style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #334155; display: flex; align-items: center; gap: 10px;">
+                            <div style="font-size: 20px;">🎫</div>
+                            <div>
+                                <strong><%= b.userName %></strong> reserved 
+                                <span style="color: #3b82f6; font-weight: bold;"><%= b.game %></span> 
+                                <br>
+                                <span style="font-size: 12px; opacity: 0.6;">for <%= b.people %> people</span>
+                            </div>
+                        </li>
+                    <% }) %>
+                <% } %>
+            </ul>
+        </div>
+
+    </div>
+</div>
+<%- include('partials/footer') %>

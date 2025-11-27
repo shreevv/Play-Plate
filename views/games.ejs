@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<div class="container">
+    <h1>All Games</h1>
+    <div class="grid">
+        <% games.forEach(game => { %>
+            <div class="card">
+                <img src="<%= game.img %>" alt="<%= game.name %>">
+                <h3><%= game.name %></h3>
+                <p class="price" style="color:#3b82f6; font-weight:bold;"><%= game.price %></p>
+                <a href="/book" class="btn">Book This</a>
+            </div>
+        <% }) %>
+    </div>
+</div>
+<%- include('partials/footer') %>

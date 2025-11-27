@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<div class="container" style="text-align: center;">
+    <h1>Pricing</h1>
+    <table style="max-width: 600px; margin: 0 auto; background: #1e293b; border-radius: 10px;">
+        <thead>
+            <tr>
+                <th>Activity</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% games.forEach(g => { %>
+                <tr>
+                    <td><%= g.name %></td>
+                    <td style="color: #3b82f6; font-weight: bold;"><%= g.price %></td>
+                </tr>
+            <% }) %>
+            <tr>
+                <td>Dining Table</td>
+                <td style="color: #3b82f6; font-weight: bold;">₹50/seat</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<%- include('partials/footer') %>

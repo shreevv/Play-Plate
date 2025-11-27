@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<div class="container">
+    <h1>Welcome, <%= user.name %></h1>
+    
+    <div class="grid">
+        <div class="card" style="text-align: left;">
+            <h3>Edit Profile</h3>
+            <form action="/profile/update" method="POST">
+                <label>Name</label>
+                <input type="text" name="name" value="<%= user.name %>">
+                <label>Email</label>
+                <input type="email" name="email" value="<%= user.email %>">
+                <button class="btn">Update Details</button>
+            </form>
+            <hr style="border-color: #333; margin: 20px 0;">
+            <form action="/profile/delete" method="POST" onsubmit="return confirm('Delete account?');">
+                <button class="btn btn-danger">Delete Account</button>
+            </form>
+        </div>
+
+        <div style="grid-column: span 2;">
+            <h3>Your Bookings</h3>
+            <% if(bookings.length === 0) { %>
+                <p>No bookings yet. <a href="/book" style="color:#3b82f6;">Book now!</a></p>
+            <% } else { %>
+                <table>
+                    <thead><tr><th>Game</th><th>Date</th><th>People</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <% bookings.forEach(b => { %>
+                            <tr>
+                                <td><%= b.game %></td>
+                                <td><%= b.date %></td>
+                                <td><%= b.people %></td>
+                                <td style="color: #4ade80;"><%= b.status %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            <% } %>
+        </div>
+    </div>
+</div>
+<%- include('partials/footer') %>

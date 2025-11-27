@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<div class="container">
+    <div class="form-box">
+        <h2 style="text-align:center;">Sign Up</h2>
+        <% if(error) { %> <p style="color: #f43f5e; text-align: center;"><%= error %></p> <% } %>
+        <form action="/signup" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button class="btn" style="width:100%;">Create Account</button>
+        </form>
+        <p style="text-align:center; margin-top:15px;">Have an account? <a href="/login" style="color:#3b82f6;">Login</a></p>
+    </div>
+</div>
+<%- include('partials/footer') %>
